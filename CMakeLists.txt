@@ -182,6 +182,11 @@ file(COPY ${TS_LIB_HEADERS} DESTINATION ${CMAKE_LIBRARY_OUTPUT_DIRECTORY}/includ
 add_subdirectory(example)
 
 ####
+# DOCUMENTATION
+####
+add_subdirectory(doc)
+
+####
 # BINDINGS
 ####
 add_subdirectory(bindings/python)

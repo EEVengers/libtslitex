@@ -34,9 +34,29 @@ To build the python bindings, you must first have pipx and cython installed. The
 Now you can build the `PyBindings` target with cmake.  If you get an error about some module not being installed, recreate the cmake cache with `cmake --fresh ..`
 
 ```bash
-> cd build/
-> cmake --fresh ..
-> cmake --build . -t PyBindings
+> mkdir build
+> cmake --fresh -B build -S . -DCMAKE_BUILD_TYPE=Release
+> cmake --build build -t PyBindings
 ```
 
 The wheel is built to the `build/bindings/python/dist` folder and can be installed with pip.
+
+## Building Documentation
+
+To build the documentation, you must have doxygen installed and in your path.  Similar to the Python bindings, the documentation is built with the Sphinx library and can be installed in a virtual environment.
+
+
+```bash
+> python -m venv .venv
+> source .venv/bin/activate
+> pip install -r requirements.txt
+```
+Build the documentation using CMake:
+
+```bash
+> mkdir build
+> cmake --fresh -B build -S .
+> cmake --build build -t docs
+```
+
+The documentation HTML files are created in the ``build/artifacts/docs`` folder.

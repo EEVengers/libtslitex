@@ -8,7 +8,13 @@ version = "@PY_WHL_VERSION_STRING@"
 authors = [
   {name = "Nate Meyer", email = "nate.devel@gmail.com"},
 ]
+license = "BSD-2-Clause"
+readme = "doc/overview.rst"
 dependencies = ["numpy"]
+
+[project.urls]
+source = "https://github.com/eevengers/libtslitex"
+releasenotes = "https://github.com/eevengers/libtslitex/releases"
 
 [tool.setuptools]
 packages = ["tslitex"]

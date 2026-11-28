@@ -1,3 +1,9 @@
 cython
 build
 cibuildwheel
+sphinx
+furo
+sphinx-inline-tabs
+sphinx-copybutton
+sphinx-cmake
+breathe
