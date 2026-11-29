@@ -1,3 +1,10 @@
+
+if(${${PROJECT_NAME}_VERSION_AHEAD} EQUAL "0")
+    set(DOCS_VERSION ${${PROJECT_NAME}_VERSION_STRING})
+else()
+    set(DOCS_VERSION ${${PROJECT_NAME}_VERSION_STRING_FULL})
+endif()
+
 find_package(Doxygen OPTIONAL)
 
 if(Doxygen_FOUND)
@@ -32,7 +39,7 @@ sphinx_add_docs(
     docs
     BUILDER html
     DEFINE
-        "release=${${PROJECT_NAME}_VERSION_STRING_FULL}"
+        "release=${DOCS_VERSION}"
         "breathe_projects.libtslitex=${DOXYGEN_OUTPUT_DIRECTORY}/xml"
     OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/artifacts/docs"
     DEPENDS doxyxml

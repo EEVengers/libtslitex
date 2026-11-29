@@ -3,7 +3,7 @@ ThunderScope LiteX Library
 
 .. _libtslitex:
 
-Libtslitex is a hardware control library for the Thunderscope.  It builds upon the litepcie driver and provides drivers for the Thunderscope gateware and devices.  The Thunderscope litepcie driver is provided separately.
+Libtslitex is a hardware control library for the ThunderScope.  It builds upon the litepcie driver and provides drivers for the ThunderScope gateware and devices.  The ThunderScope litepcie driver is provided separately.
 
 
 Contents
