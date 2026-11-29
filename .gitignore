@@ -2,5 +2,4 @@ build/*
 artifacts/*
 .vscode
 .venv
-html/
 doc/build

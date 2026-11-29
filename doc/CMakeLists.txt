@@ -35,15 +35,19 @@ doxygen_add_docs(
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
 
+set(DOCS_OUTPUT_PATH ${CMAKE_BINARY_DIR}/artifacts/docs/latest)
+
 sphinx_add_docs(
     docs
     BUILDER html
     DEFINE
         "release=${DOCS_VERSION}"
         "breathe_projects.libtslitex=${DOXYGEN_OUTPUT_DIRECTORY}/xml"
-    OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/artifacts/docs"
+    OUTPUT_DIRECTORY "${DOCS_OUTPUT_PATH}"
     DEPENDS doxyxml
 )
+
+configure_file(html/index.html ${CMAKE_BINARY_DIR}/artifacts/docs/index.html COPYONLY)
 
 else() ## Sphinx Not Found
 message(STATUS "Documentation cannot be generated: Sphinx not found")
