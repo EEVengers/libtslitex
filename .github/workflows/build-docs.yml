@@ -1,0 +1,82 @@
+name: Build Project Documentation
+
+on:
+  push:
+    branches:
+      - "main"
+      - "docs"
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+jobs:
+  build-docs:
+    name: Build Documentation
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-tags: true
+        fetch-depth: 0
+    - name: Install doxygen
+      run: |
+        sudo apt-get update
+        sudo apt-get install doxygen
+    - name: Setup Python Environment
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+        cache: 'pip'
+    - run: pip install -r ${{ github.workspace }}/requirements.txt
+
+    - name: Set Vars
+      id: strings
+      shell: bash
+      run: |
+        echo "build-output-dir=${{ github.workspace }}/build/" >> "$GITHUB_OUTPUT"
+
+    - name: Configure CMake
+      # Configure CMake in a 'build' subdirectory.
+      run: >
+        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        -S ${{ github.workspace }}
+
+    - name: Build Doc Package
+      # Build your program with the given configuration. Note that --config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
+      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --clean-first -t docs
+
+    - name: Upload documentation archive
+      uses: actions/upload-artifact@v7
+      with:
+        name: Docs
+        path: ${{ steps.strings.outputs.build-output-dir }}/artifacts/docs
+
+    - name: Upload Pages archive
+      id: deployment
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: ${{ steps.strings.outputs.build-output-dir }}/artifacts/docs
+
+  publish-latest:
+    name: Publish Latest Documentation
+    runs-on: ubuntu-latest
+    if: >-
+      ${{ github.repository == 'EEVengers/libtslitex' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' }}
+
+    needs: build-docs
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.pages_url }}
+
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
