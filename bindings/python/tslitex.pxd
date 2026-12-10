@@ -85,6 +85,7 @@ cdef extern from "thunderscope.h":
         uint8_t pll_low
         uint8_t pll_high
         uint8_t pll_alt
+        uint8_t dma_input_gate_drop
         sysHealth_t sys_health
 
     ctypedef tsScopeState_s tsScopeState_t

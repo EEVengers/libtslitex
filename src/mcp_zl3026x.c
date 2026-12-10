@@ -246,6 +246,31 @@ int32_t mcp_zl3026x_build_config(mcp_clkgen_conf_t* confData, uint32_t len, zl30
     MCP_ADD_REG_WRITE(&confData[calLen], 0x0102, apll_cr3); //PLL Input
     calLen++;
 
+    //APLL1 Feedback Source
+    /* The PLL can use either an internal or external feedback source.
+     * External sources can be any of the three Clock Inputs, or direct from
+     * OC1 using an on-die path.  Internal feedback is directly from the APLL
+     * fractional divider.
+     */
+    uint8_t fbsrc = 0; //Default to internal 
+    if (conf.pll_fbsrc == ZL3026X_AFBSRC_INTERNAL) {
+        fbsrc = 0x00;
+    }
+    else if (conf.pll_fbsrc == ZL3026X_AFBSRC_OC1) {
+        fbsrc = 0xE0;
+    }
+    else if (conf.pll_fbsrc == ZL3026X_AFBSRC_IC1) {
+        fbsrc = 0x80;
+    }
+    else if (conf.pll_fbsrc == ZL3026X_AFBSRC_IC2) {
+        fbsrc = 0xA0;
+    }
+    else if (conf.pll_fbsrc == ZL3026X_AFBSRC_IC3) {
+        fbsrc = 0xC0;
+    }
+    MCP_ADD_REG_WRITE(&confData[calLen], 0x0105, 0x05 | fbsrc);
+    calLen++;
+
     //PLL AFBDIV
     /* The PLL configures the multiplier using a fixed-precision value,
      * consisting of 9 integer bits and 33 fractional bits.
@@ -441,6 +466,16 @@ int32_t mcp_zl3026x_build_config(mcp_clkgen_conf_t* confData, uint32_t len, zl30
                 MCP_ADD_REG_WRITE(&confData[calLen], 0x0207+(ch*0x10), ((out_div_low-1) >> 16) & 0xFF);
                 calLen++;
             }
+        }
+        else
+        {
+            // Disable the clock output
+            MCP_ADD_REG_WRITE(&confData[calLen], 0x0200+(ch*0x10), 0x80);
+            calLen++;
+            MCP_ADD_REG_WRITE(&confData[calLen], 0x0201+(ch*0x10), 0x00);
+            calLen++;
+            MCP_ADD_REG_WRITE(&confData[calLen], 0x0204+(ch*0x10), 0x00);
+            calLen++;
         }
     }
 

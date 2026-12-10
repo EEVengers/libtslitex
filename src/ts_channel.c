@@ -215,6 +215,7 @@ int32_t ts_channel_init(tsChannelHdl_t* pTsChannels, file_t ts)
     pChan->pll.clkConf.in_clks[TS_PLL_LOCAL_OSC_IDX].input_freq = TS_PLL_LOCAL_OSC_RATE;
     pChan->pll.clkConf.in_clks[TS_PLL_LOCAL_OSC_IDX].input_divider = 0;
     pChan->pll.clkConf.input_select = TS_PLL_LOCAL_OSC_SEL;
+    pChan->pll.clkConf.pll_fbsrc = TS_PLL_AFBSRC_INTERNAL;
     pChan->pll.clkConf.alternate_select = TS_PLL_INPUT_NONE_SEL;
     pChan->pll.clkConf.in_clks[TS_PLL_REFIN_IDX].enable = 0;
     pChan->pll.clkConf.in_clks[TS_PLL_REFIN_IDX].input_divider = 0;
@@ -869,6 +870,7 @@ int32_t ts_channel_ext_clock_config(tsChannelHdl_t tsChannels, tsRefClockMode_t 
         newConf.in_clks[TS_PLL_REFIN_IDX].input_freq = refclk_freq / (1 << clkin_divider);
         newConf.in_clks[TS_PLL_REFIN_IDX].input_divider = (zl3026x_input_div_t)clkin_divider;
         newConf.input_select = TS_PLL_REFIN_SEL;
+        newConf.pll_fbsrc = TS_PLL_AFBSRC_EXTERNAL;
         newConf.alternate_select = TS_PLL_LOCAL_OSC_SEL;
 
         //Input frequency on bypass path
@@ -879,6 +881,7 @@ int32_t ts_channel_ext_clock_config(tsChannelHdl_t tsChannels, tsRefClockMode_t 
         //Use Internal Reference Clock
         newConf.in_clks[TS_PLL_REFIN_IDX].enable = 0;
         newConf.input_select = TS_PLL_LOCAL_OSC_SEL;
+        newConf.pll_fbsrc = TS_PLL_AFBSRC_INTERNAL;
         newConf.alternate_select = TS_PLL_INPUT_NONE_SEL;
     }
 

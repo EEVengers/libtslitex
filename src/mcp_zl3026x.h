@@ -49,6 +49,14 @@ typedef enum zl3026x_input_div_e {
     ZL3026X_IN_DIV_8 = 3
 } zl3026x_input_div_t;
 
+typedef enum zl3026x_apll_fbrc_e {
+    ZL3026X_AFBSRC_INTERNAL,
+    ZL3026X_AFBSRC_OC1,
+    ZL3026X_AFBSRC_IC1,
+    ZL3026X_AFBSRC_IC2,
+    ZL3026X_AFBSRC_IC3,
+} zl3026x_appll_fbsrc_t;
+
 typedef enum zl3026x_clk_src_e {
     ZL3026X_PLL_INT_DIV,
     ZL3026X_PLL_FRAC_DIV,
@@ -93,6 +101,7 @@ typedef struct zl3026x_clk_config_s {
     zl3026x_output_clk_t out_clks[ZL3026X_NUM_OUTPUT_CLK];
     zl3026x_input_t input_select;
     zl3026x_input_t alternate_select;
+    zl3026x_appll_fbsrc_t pll_fbsrc;
     //TODO Add GPIO Config
 } zl3026x_clk_config_t;
 
